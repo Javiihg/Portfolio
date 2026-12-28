@@ -3,30 +3,137 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portafolio</title>
+    <title>Javi · Impresión 3D Canarias — Piezas para Coche y Moto</title>
+    <meta name="description" content="Diseño e impresión 3D a medida. Piezas y accesorios para coche y moto, escaneo 3D y piezas personalizadas. Canarias. Contacto por WhatsApp.">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="store.css">
+    <!-- Visor 3D en tiempo real (web component oficial de Google).
+         Solo se usa si un producto de products.js tiene el campo "model". -->
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
 </head>
 <body>
-    <div class="navbar">
-        <a href="craft.html">Work</a>
-        <a href="about.html">About</a>
-        <a href="assets/CV_JaviHernandez.pdf" download="Javi-CV.pdf" class="cv-button">CV</a>
-    </div>
-    <div class="container">
-        <div class="blob">
-            <h1 class="name">Javi</h1>
-            <p class="title">3D Designer</p>
+
+    <!-- NAV -->
+    <header class="store-nav" id="storeNav">
+        <a href="#hero" class="brand">JAVI<span>·3D</span></a>
+        <nav class="nav-links">
+            <a href="#proyectos">Proyectos</a>
+            <a href="#servicios">Servicios</a>
+            <a href="#contacto">Contacto</a>
+            <a class="nav-wa" href="https://wa.me/34688406902" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Escríbeme</a>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section id="hero">
+        <div class="hero-inner reveal">
+            <p class="hero-kicker">Diseño &amp; Impresión 3D · Canarias</p>
+            <h1 class="hero-title">PIEZAS<br>QUE PUNTUAN</h1>
+            <p class="hero-sub">Diseños y piezas impresas en 3D para <strong>coche</strong> y <strong>moto</strong>.
+            También diseño a medida y escaneo 3D de tus propias piezas.</p>
+            <div class="hero-cta">
+                <a href="#proyectos" class="btn btn-solid">Ver proyectos</a>
+                <a href="https://wa.me/34688406902?text=Hola%20Javi!%20Quiero%20pedir%20una%20pieza%20en%203D" target="_blank" rel="noopener" class="btn btn-ghost"><i class="fa-brands fa-whatsapp"></i> Encargar por WhatsApp</a>
+            </div>
+        </div>
+        <div class="blob" aria-hidden="true"></div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+            <span>IMPRESIÓN 3D · COCHE · MOTO · DISEÑO A MEDIDA · ESCANEO 3D · CANARIAS ·&nbsp;</span>
+            <span>IMPRESIÓN 3D · COCHE · MOTO · DISEÑO A MEDIDA · ESCANEO 3D · CANARIAS ·&nbsp;</span>
         </div>
     </div>
-    
 
-    <ul class="sci">
-        <li><a href="https://www.linkedin.com/in/javiherglez" target="_blank"><i class="fa-brands fa-linkedin"></i></a></li>
-        <li><a href="mailto:hjavi127@gmail.com?subject=Portfolio%20Inquiry&body=Hello%20Javi,%20I%20would%20like%20to%20know%20more%20about%20your%20work."><i class="fa-solid fa-envelope"></i></i></a></li>
-        <li><a href="https://www.instagram.com/javoo.her/" target="_blank"><i class="fa-brands fa-instagram"></i></i></a></li>
-       <!--<li><a href="#" id="dark-mode-toggle"><i class="fa-solid fa-sun"></i></a></li> -->
-    </ul>
+    <!-- PROYECTOS -->
+    <section id="proyectos" class="section">
+        <h2 class="section-title reveal">Proyectos</h2>
+        <p class="section-sub reveal">Una selección de mi trabajo. Pasa el ratón por encima para ver el vídeo; pulsa para ampliar.</p>
+
+        <div class="filters reveal" id="filters">
+            <button class="filter-btn active" data-category="todo">Todo</button>
+            <button class="filter-btn" data-category="coche">Coche</button>
+            <button class="filter-btn" data-category="moto">Moto</button>
+            <button class="filter-btn" data-category="accesorio">Accesorios</button>
+            <button class="filter-btn" data-category="hogar">Hogar &amp; Decor</button>
+        </div>
+
+        <div class="product-grid" id="productGrid"><!-- renderizado por script.js --></div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section id="servicios" class="section section-alt">
+        <h2 class="section-title reveal">Servicios</h2>
+        <div class="services-grid">
+            <article class="service-card reveal">
+                <i class="fa-solid fa-pen-ruler service-icon"></i>
+                <h3>Diseño a medida</h3>
+                <p>¿No encuentras la pieza que necesitas? La diseño desde cero en 3D y la imprimo. Clips, soportes, adaptadores, decoración para coche o moto… tú lo imaginas.</p>
+                <ul class="service-list">
+                    <li>Piezas funcionales y decorativas</li>
+                    <li>Materiales resistentes al calor y la luz UV</li>
+                    <li>Entrega en días, envío a toda España</li>
+                </ul>
+                <a class="btn btn-ghost btn-service" href="https://wa.me/34688406902?text=Hola%20Javi!%20Quiero%20un%20dise%C3%B1o%20a%20medida" target="_blank" rel="noopener">Pedir diseño</a>
+            </article>
+            <article class="service-card reveal">
+                <i class="fa-solid fa-cube service-icon"></i>
+                <h3>Escaneo 3D</h3>
+                <p>Escaneo tus piezas actuales (roturas, recambios descatalogados, detalles de tu vehículo o moto) y genero el modelo digital para reimprimirlas o mejorarlas.</p>
+                <ul class="service-list">
+                    <li>Recambios descatalogados</li>
+                    <li>Copia exacta de piezas existentes</li>
+                    <li>Mejora y optimización del diseño original</li>
+                </ul>
+                <a class="btn btn-ghost btn-service" href="https://wa.me/34688406902?text=Hola%20Javi!%20Me%20interesa%20el%20escaneo%203D" target="_blank" rel="noopener">Pedir escaneo</a>
+            </article>
+            <article class="service-card reveal">
+                <i class="fa-solid fa-print service-icon"></i>
+                <h3>Impresión bajo pedido</h3>
+                <p>¿Ya tienes el STL? Lo imprimo con el acabado que necesites: crudo, pintado, texturizado o tratado para uso exterior.</p>
+                <ul class="service-list">
+                    <li>Filamentos PLA, PETG, ABS/ASA, TPU flexible</li>
+                    <li>Acabado pintado a mano disponible</li>
+                    <li>Cantidades personalizadas</li>
+                </ul>
+                <a class="btn btn-ghost btn-service" href="https://wa.me/34688406902?text=Hola%20Javi!%20Quiero%20imprimir%20una%20pieza" target="_blank" rel="noopener">Enviar archivo</a>
+            </article>
+        </div>
+    </section>
+
+    <!-- PROCESO -->
+    <section id="proceso" class="section">
+        <h2 class="section-title reveal">Cómo trabajo</h2>
+        <div class="process-grid">
+            <div class="process-step reveal"><span class="step-num">01</span><h3>Cuéntame tu idea</h3><p>Escríbeme por WhatsApp con fotos o una idea. Sin compromiso.</p></div>
+            <div class="process-step reveal"><span class="step-num">02</span><h3>Diseño / Escaneo</h3><p>Modelo en 3D o escaneo de tu pieza. Te envío el render antes de imprimir.</p></div>
+            <div class="process-step reveal"><span class="step-num">03</span><h3>Impresión</h3><p>Imprimo con el material adecuado y reviso cada detalle.</p></div>
+            <div class="process-step reveal"><span class="step-num">04</span><h3>Entrega</h3><p>Envío a toda España o recogida en mano en Canarias.</p></div>
+        </div>
+    </section>
+
+    <!-- CONTACTO / FOOTER -->
+    <footer id="contacto">
+        <h2 class="section-title reveal">¿Hablamos?</h2>
+        <p class="footer-sub reveal">Pídeme tu pieza directamente por WhatsApp. Respondo rápido.</p>
+        <a class="btn btn-solid btn-big reveal" href="https://wa.me/34688406902" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> +34 688 40 69 02</a>
+        <ul class="sci reveal">
+            <li><a href="https://www.instagram.com/javoo.her/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a></li>
+            <li><a href="mailto:hjavi127@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a></li>
+            <li><a href="https://www.linkedin.com/in/javiherglez" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a></li>
+        </ul>
+        <p class="copyright">© 2026 Javi · Impresión 3D Canarias</p>
+    </footer>
+
+    <!-- LIGHTBOX -->
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+        <button class="lightbox-close" id="lightboxClose" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
+        <div class="lightbox-content" id="lightboxContent"></div>
+    </div>
+
+    <script src="products.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
