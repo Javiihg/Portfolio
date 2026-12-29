@@ -79,7 +79,7 @@ async function start(){
     el('expand').setAttribute('aria-pressed',String(full));
     el('expand').title=full?'Cerrar visor ampliado':'Ampliar visor';
     el('expand').setAttribute('aria-label',el('expand').title);
-    for(const node of document.querySelectorAll('header,.intro,.section,footer')) node.inert=full;
+    for(const node of document.querySelectorAll('header,.hero,.section:not(.preview),.preview-copy,footer')) node.inert=full;
   }
   el('expand').onclick=()=>expand(!el('visor').classList.contains('full'));
   document.addEventListener('keydown',e=>{if(e.key==='Escape') expand(false)});

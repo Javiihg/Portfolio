@@ -3,28 +3,108 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>JAVOO studio · Diseño e impresión 3D en Canarias</title>
-  <meta name="description" content="Diseño, escaneo e impresión 3D a medida en Canarias. Visualiza tu STL en 3D y pide presupuesto por WhatsApp.">
+  <title>JAVOO studio · Diseño e impresión 3D para coches y motos en Canarias</title>
+  <meta name="description" content="Diseño, escaneo e impresión 3D para particulares y talleres en Canarias. Recambios descatalogados, adaptadores y pequeñas series. Envíos a toda España.">
+  <link rel="canonical" href="https://javidez.com/">
   <link rel="icon" href="marca.svg">
-  <link rel="stylesheet" href="javoo.css">
-  <script defer src="vendor/visor.js?v=769c40a"></script>
+  <link rel="stylesheet" href="javoo.css?v=studio2">
+  <script defer src="presupuesto.js"></script>
+  <meta name="theme-color" content="#000000">
 </head>
 <body id="inicio">
   <header>
     <a class="brand" href="#inicio"><img src="assets/javoo-studio.jpg?v=769c40a" alt="JAVOO studio" width="172" height="136"></a>
-    <nav><a href="#visor">Visor 3D</a><a href="#servicios">Servicios</a><a href="#proceso">Proceso</a></nav>
-    <a class="btn" href="https://wa.me/34688406902">Contacto <span aria-hidden="true">↗</span></a>
+    <nav aria-label="Principal"><a href="#servicios">Servicios</a><a href="#talleres">Talleres</a><a href="#visor">Visor 3D</a><a href="#contacto">Contacto</a></nav>
+    <a class="btn" href="https://wa.me/34688406902">WhatsApp <span aria-hidden="true">↗</span></a>
   </header>
   <main>
     <section class="hero">
       <div class="intro">
         <p class="label"><span class="dot"></span> Estudio 3D en Canarias</p>
         <h1>Diseño e<br>impresión 3D <span class="signature">a medida</span></h1>
-        <p class="lead">Diseño y fabrico piezas para coches y motos. Puedo escanear un recambio o imprimir tu propio modelo.</p>
+        <p class="lead">Fabrico recambios y accesorios para coches y motos, por unidad o en pequeñas series. Puedes empezar con una foto.</p>
         <div class="actions">
-          <a class="btn btn-solid" href="https://wa.me/34688406902?text=Hola%20Javi%2C%20quiero%20pedir%20presupuesto%20para%20una%20pieza%20en%203D.">Pedir presupuesto <span aria-hidden="true">↗</span></a>
-          <a class="more" href="#servicios">Ver servicios ↓</a>
+          <a class="btn btn-solid" href="#presupuesto">Pedir presupuesto <span aria-hidden="true">↓</span></a>
+          <a class="more" href="#talleres">Para talleres ↘</a>
         </div>
+      </div>
+      <img class="concept" src="assets/conducto.webp" width="1254" height="1254" fetchpriority="high" alt="Ilustración conceptual de un conducto de aire que muestra la transición del diseño digital a la pieza impresa">
+    </section>
+
+    <section id="servicios" class="section services" aria-label="Servicios">
+      <article>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 10V3h7m14 0h7v7m0 12v7h-7M9 29H2v-7M7 12l9-5 9 5v9l-9 5-9-5zM7 12l9 5 9-5m-9 5v9"/></svg>
+        <h2>Escaneo 3D</h2>
+        <p>¿Ya no se vende el recambio? Escaneo la pieza original y reconstruyo las zonas dañadas en el modelo digital.</p>
+        <a href="#presupuesto" data-service="recambio">Consultar un recambio ↘</a>
+      </article>
+      <article>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 28h26M5 24l2-7L23 1l6 6-16 16zM7 17l6 6M20 4l6 6M3 12V3h9"/></svg>
+        <h2>Diseño a medida</h2>
+        <p>Diseño soportes, tapas y adaptadores según las medidas de tu vehículo. Te enseño el diseño antes de imprimir.</p>
+        <a href="#presupuesto" data-service="diseño">Contarme tu idea ↘</a>
+      </article>
+      <article>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M1 10l15-8 15 8-15 8zM1 16l15 8 15-8M1 22l15 8 15-8"/></svg>
+        <h2>Impresión 3D</h2>
+        <p>Si ya tienes el archivo, revisamos cómo vas a usar la pieza para elegir el material, el acabado y la cantidad.</p>
+        <a href="#visor">Abrir mi STL en el visor ↘</a>
+      </article>
+    </section>
+
+    <section class="section split" id="talleres">
+      <div>
+        <p class="label"><span class="dot"></span> Para talleres</p>
+        <h2>Una pieza o<br>una pequeña serie</h2>
+        <p class="lead">Si tienes un coche o una moto en el taller y te falta una pieza, envíame una foto del montaje y la referencia del vehículo. Te diré si puedo fabricarla, cuánto costaría y en qué plazo.</p>
+        <a class="btn" href="#presupuesto" data-workshop>Consultar como taller ↓</a>
+      </div>
+      <div class="steps" id="proceso">
+        <h3>Cómo trabajo</h3>
+        <p><span>01</span><strong>Reviso el encaje</strong>Con las medidas y las fotos valoro si necesito escanear el original.</p>
+        <p><span>02</span><strong>Acordamos el diseño</strong>Revisamos la geometría, los puntos de fijación y el material antes de fabricar.</p>
+        <p><span>03</span><strong>Fabrico y entrego</strong>Preparo las unidades acordadas para recogida en Canarias o envío a toda España.</p>
+      </div>
+    </section>
+
+    <section class="section split quote" id="presupuesto">
+      <div>
+        <p class="label"><span class="dot"></span> Presupuesto</p>
+        <h2>¿Qué pieza<br>necesitas?</h2>
+        <p class="lead">Prepara tu consulta y revísala en WhatsApp. Allí podrás añadir fotos, medidas o un archivo STL antes de enviarla.</p>
+        <p class="direct">¿Solo tienes una foto? <a href="https://wa.me/34688406902?text=Hola%20Javi%2C%20quiero%20consultarte%20una%20pieza.%20Te%20paso%20una%20foto.">Escríbeme directamente ↗</a></p>
+      </div>
+      <form id="quote" action="https://wa.me/34688406902" method="get" target="_blank" rel="noopener">
+        <fieldset>
+          <legend>Solicito presupuesto como</legend>
+          <label><input type="radio" name="client" value="particular" checked> Particular</label>
+          <label><input type="radio" name="client" value="taller"> Taller</label>
+        </fieldset>
+        <div class="fields">
+          <label>Tipo de trabajo
+            <select id="service">
+              <option value="consulta">Necesito orientación</option>
+              <option value="recambio">Reproducir un recambio</option>
+              <option value="diseño">Diseñar una pieza</option>
+              <option value="stl">Imprimir mi STL</option>
+            </select>
+          </label>
+          <label>Unidades<input type="number" id="qty" value="1" min="1" required inputmode="numeric"></label>
+        </div>
+        <label>Detalles de la pieza (opcional)
+          <textarea id="details" maxlength="600" rows="3" placeholder="Ej. Tapa del salpicadero de un Seat Ibiza de 2012. Tengo la pieza rota."></textarea>
+        </label>
+
+        <button type="submit" class="btn-solid">Continuar en WhatsApp ↗</button>
+      </form>
+    </section>
+
+    <section class="section split preview" aria-label="Vista previa 3D">
+      <div class="preview-copy">
+        <p class="label"><span class="dot"></span> Visor 3D</p>
+        <h2>Revisa tu STL</h2>
+        <p class="lead">Gira el modelo y amplía los detalles antes de pedir la impresión. El archivo se queda en tu dispositivo.</p>
+        <a class="btn" href="#presupuesto" data-service="stl">Pedir impresión ↑</a>
       </div>
       <div id="visor" class="empty" role="region" aria-label="Visor 3D">
         <div class="top">
@@ -54,62 +134,34 @@
           <input type="file" id="file" accept=".stl" hidden>
         </div>
       </div>
-      <p class="hint">Tu archivo se abre en este dispositivo y no se envía al estudio.</p>
-    </section>
+      <p class="hint">Selecciona un archivo o arrástralo al visor.</p>
 
-    <!-- SERVICIOS -->
-    <section id="servicios" class="section section-alt">
-        <h2 class="section-title">Servicios</h2>
-        <div class="services-grid">
-            <article class="service-card">
-                <h3>Diseño a medida</h3>
-                <p>¿No encuentras la pieza que necesitas? La diseño desde cero en 3D y la imprimo. Clips, soportes, adaptadores, decoración para coche o moto.</p>
-                <ul class="service-list">
-                    <li>Piezas funcionales y decorativas</li>
-                    <li>Materiales resistentes al calor y la luz UV</li>
-                    <li>Entrega en días, envío a toda España</li>
-                </ul>
-                <a class="btn btn-ghost btn-service" href="https://wa.me/34688406902?text=Hola%20Javi!%20Quiero%20un%20dise%C3%B1o%20a%20medida" target="_blank" rel="noopener">Pedir diseño</a>
-            </article>
-            <article class="service-card">
-                <h3>Escaneo 3D</h3>
-                <p>Escaneo tus piezas actuales (roturas, recambios descatalogados, detalles de tu vehículo o moto) y genero el modelo digital para reimprimirlas o mejorarlas.</p>
-                <ul class="service-list">
-                    <li>Recambios descatalogados</li>
-                    <li>Reproducción de piezas existentes</li>
-                    <li>Mejora y optimización del diseño original</li>
-                </ul>
-                <a class="btn btn-ghost btn-service" href="https://wa.me/34688406902?text=Hola%20Javi!%20Me%20interesa%20el%20escaneo%203D" target="_blank" rel="noopener">Pedir escaneo</a>
-            </article>
-            <article class="service-card">
-                <h3>Impresión bajo pedido</h3>
-                <p>¿Ya tienes el STL? Lo imprimo con el acabado que necesites: crudo, pintado, texturizado o tratado para uso exterior.</p>
-                <ul class="service-list">
-                    <li>Filamentos PLA, PETG, ABS/ASA, TPU flexible</li>
-                    <li>Acabado pintado a mano disponible</li>
-                    <li>Cantidades personalizadas</li>
-                </ul>
-                <a class="btn btn-ghost btn-service" href="https://wa.me/34688406902?text=Hola%20Javi!%20Quiero%20imprimir%20una%20pieza" target="_blank" rel="noopener">Pedir impresión</a>
-            </article>
-        </div>
     </section>
-
-    <!-- PROCESO -->
-    <section id="proceso" class="section">
-        <h2 class="section-title">Cómo trabajo</h2>
-        <div class="process-grid">
-            <div class="process-step"><span class="step-num">01</span><h3>Cuéntame tu idea</h3><p>Escríbeme por WhatsApp con fotos o una idea. Sin compromiso.</p></div>
-            <div class="process-step"><span class="step-num">02</span><h3>Diseño y escaneo</h3><p>Diseño el modelo o escaneo tu pieza. Te envío el render antes de imprimir.</p></div>
-            <div class="process-step"><span class="step-num">03</span><h3>Impresión</h3><p>Imprimo con el material adecuado y reviso cada detalle.</p></div>
-            <div class="process-step"><span class="step-num">04</span><h3>Entrega</h3><p>Envío a toda España o recogida en mano en Canarias.</p></div>
-        </div>
+    <section class="section split faq" aria-labelledby="questions">
+      <h2 id="questions">Antes de pedir<br>tu pieza</h2>
+      <div>
+        <details>
+          <summary>¿Qué fotos y medidas te envío?</summary>
+          <p>Envíame una foto de la pieza completa y otra de cómo va montada. Si está rota, añade un primer plano de la zona dañada. Una regla junto a la pieza me ayuda a estimar el tamaño.</p>
+        </details>
+        <details>
+          <summary>¿Puedo pedir una sola unidad?</summary>
+          <p>Sí. Si después necesitas más unidades para tu taller, dime cuántas para que pueda presupuestar la serie.</p>
+        </details>
+        <details>
+          <summary>¿Qué material elijo?</summary>
+          <p>Cuéntame dónde va la pieza, si le da el sol, si recibe calor o si debe flexionar. Trabajo con PLA, PETG, ABS, ASA y TPU flexible. También puedes pedir un acabado pintado.</p>
+        </details>
+        <details>
+          <summary>¿Cuánto cuesta y cuándo la recibiré?</summary>
+          <p>Depende de si hay que diseñar o escanear la pieza, del material y de la cantidad. Indícame tu localidad y si tienes una fecha límite para confirmar el precio y el plazo antes de empezar.</p>
+        </details>
+      </div>
     </section>
-
-    <!-- CONTACTO / FOOTER -->
-    </main>
+  </main>
     <footer id="contacto">
         <h2 class="section-title"><span class="signature">¿Hablamos?</span></h2>
-        <p class="footer-sub">Pídeme tu pieza directamente por WhatsApp. Respondo rápido.</p>
+        <p class="footer-sub">Si prefieres hablar directamente, escríbeme por WhatsApp.</p>
         <a class="btn btn-solid btn-big" href="https://wa.me/34688406902" target="_blank" rel="noopener">+34 688 40 69 02</a>
         <nav><a href="https://www.instagram.com/javoo.her/">Instagram</a><a href="mailto:hjavi127@gmail.com">Correo</a><a href="https://www.linkedin.com/in/javiherglez">LinkedIn</a></nav>
         <a class="brand" href="#inicio"><img src="assets/javoo-studio.jpg?v=769c40a" alt="JAVOO studio" width="172" height="136"></a>
