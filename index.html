@@ -1,76 +1,69 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Javi · Impresión 3D Canarias — Piezas para Coche y Moto</title>
-    <meta name="description" content="Diseño e impresión 3D a medida. Piezas y accesorios para coche y moto, escaneo 3D y piezas personalizadas. Canarias. Contacto por WhatsApp.">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
-    <link rel="stylesheet" href="store.css">
-    <!-- Visor 3D en tiempo real (web component oficial de Google).
-         Solo se usa si un producto de products.js tiene el campo "model". -->
-    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JAVOO studio · Diseño e impresión 3D en Canarias</title>
+  <meta name="description" content="Diseño, escaneo e impresión 3D a medida en Canarias. Visualiza tu STL en 3D y pide presupuesto por WhatsApp.">
+  <link rel="icon" href="marca.svg">
+  <link rel="stylesheet" href="store.css">
+  <script defer src="vendor/visor.js"></script>
 </head>
-<body>
-
-    <!-- NAV -->
-    <header class="store-nav" id="storeNav">
-        <a href="#hero" class="brand">JAVI<span>·3D</span></a>
-        <nav class="nav-links">
-            <a href="#proyectos">Proyectos</a>
-            <a href="#servicios">Servicios</a>
-            <a href="#contacto">Contacto</a>
-            <a class="nav-wa" href="https://wa.me/34688406902" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Escríbeme</a>
-        </nav>
-    </header>
-
-    <!-- HERO -->
-    <section id="hero">
-        <div class="hero-inner reveal">
-            <p class="hero-kicker">Diseño &amp; Impresión 3D · Canarias</p>
-            <h1 class="hero-title">PIEZAS<br>QUE PUNTUAN</h1>
-            <p class="hero-sub">Diseños y piezas impresas en 3D para <strong>coche</strong> y <strong>moto</strong>.
-            También diseño a medida y escaneo 3D de tus propias piezas.</p>
-            <div class="hero-cta">
-                <a href="#proyectos" class="btn btn-solid">Ver proyectos</a>
-                <a href="https://wa.me/34688406902?text=Hola%20Javi!%20Quiero%20pedir%20una%20pieza%20en%203D" target="_blank" rel="noopener" class="btn btn-ghost"><i class="fa-brands fa-whatsapp"></i> Encargar por WhatsApp</a>
-            </div>
+<body id="inicio">
+  <header>
+    <a class="brand" href="#inicio"><img src="assets/javoo-studio.jpg" alt="JAVOO studio" width="1151" height="912"></a>
+    <nav><a href="#visor">Visor 3D</a><a href="#servicios">Servicios</a><a href="#proceso">Proceso</a></nav>
+    <a class="btn" href="https://wa.me/34688406902">Contacto <span aria-hidden="true">↗</span></a>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="intro">
+        <p class="label"><span class="dot"></span> Estudio 3D en Canarias</p>
+        <h1>Diseño e<br>impresión 3D <span class="signature">a medida</span></h1>
+        <p class="lead">Diseño y fabrico piezas para coches y motos. Puedo escanear un recambio o imprimir tu propio modelo.</p>
+        <div class="actions">
+          <a class="btn btn-solid" href="https://wa.me/34688406902?text=Hola%20Javi%2C%20quiero%20pedir%20presupuesto%20para%20una%20pieza%20en%203D.">Pedir presupuesto <span aria-hidden="true">↗</span></a>
+          <a class="more" href="#servicios">Ver servicios ↓</a>
         </div>
-        <div class="blob" aria-hidden="true"></div>
-    </section>
-
-    <!-- MARQUEE -->
-    <div class="marquee" aria-hidden="true">
-        <div class="marquee-track">
-            <span>IMPRESIÓN 3D · COCHE · MOTO · DISEÑO A MEDIDA · ESCANEO 3D · CANARIAS ·&nbsp;</span>
-            <span>IMPRESIÓN 3D · COCHE · MOTO · DISEÑO A MEDIDA · ESCANEO 3D · CANARIAS ·&nbsp;</span>
+      </div>
+      <div id="visor" class="empty" role="region" aria-label="Visor 3D">
+        <div class="top">
+          <span class="label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 22 7.5v10L12 23 2 17.5v-10Z M2 7.5 12 13l10-5.5 M12 13v10"/></svg>Visor 3D</span>
+          <button id="expand" title="Ampliar visor" aria-label="Ampliar visor" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
         </div>
-    </div>
-
-    <!-- PROYECTOS -->
-    <section id="proyectos" class="section">
-        <h2 class="section-title reveal">Proyectos</h2>
-        <p class="section-sub reveal">Una selección de mi trabajo. Pasa el ratón por encima para ver el vídeo; pulsa para ampliar.</p>
-
-        <div class="filters reveal" id="filters">
-            <button class="filter-btn active" data-category="todo">Todo</button>
-            <button class="filter-btn" data-category="coche">Coche</button>
-            <button class="filter-btn" data-category="moto">Moto</button>
-            <button class="filter-btn" data-category="accesorio">Accesorios</button>
-            <button class="filter-btn" data-category="hogar">Hogar &amp; Decor</button>
+        <div id="stage"><noscript>Activa JavaScript para explorar el modelo.</noscript></div>
+        <div id="prompt">
+          <svg aria-hidden="true" viewBox="0 0 100 104">
+            <path d="M50 3 94 27v50L50 101 6 77V27Z M6 27l44 24 44-24M50 51v50"/>
+            <path stroke-dasharray="3 5" opacity=".55" d="M50 3v50L6 77m44-24 44 24"/>
+          </svg>
+          <p>Arrastra aquí tu STL</p>
+          <button id="open" class="btn-solid">Seleccionar archivo</button>
+          <small>Formato STL · Hasta 40 MB</small>
         </div>
-
-        <div class="product-grid" id="productGrid"><!-- renderizado por script.js --></div>
+        <div id="status" role="status"></div>
+        <div class="tools">
+          <button id="minus" title="Alejar" aria-label="Alejar">−</button>
+          <button id="plus" title="Acercar" aria-label="Acercar">+</button>
+          <button id="reset" title="Restablecer vista" aria-label="Restablecer vista"><svg viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 1 7M4 4v6h6"/></svg></button>
+        </div>
+        <div class="bottom">
+          <span id="filename"></span>
+          <button id="change">Cambiar STL</button>
+          <button id="clear" aria-label="Quitar modelo" title="Quitar modelo">×</button>
+          <input type="file" id="file" accept=".stl" hidden>
+        </div>
+      </div>
+      <p class="hint">Tu archivo se abre en este dispositivo y no se envía al estudio.</p>
     </section>
 
     <!-- SERVICIOS -->
     <section id="servicios" class="section section-alt">
-        <h2 class="section-title reveal">Servicios</h2>
+        <h2 class="section-title">Servicios</h2>
         <div class="services-grid">
-            <article class="service-card reveal">
-                <i class="fa-solid fa-pen-ruler service-icon"></i>
+            <article class="service-card">
                 <h3>Diseño a medida</h3>
-                <p>¿No encuentras la pieza que necesitas? La diseño desde cero en 3D y la imprimo. Clips, soportes, adaptadores, decoración para coche o moto… tú lo imaginas.</p>
+                <p>¿No encuentras la pieza que necesitas? La diseño desde cero en 3D y la imprimo. Clips, soportes, adaptadores, decoración para coche o moto.</p>
                 <ul class="service-list">
                     <li>Piezas funcionales y decorativas</li>
                     <li>Materiales resistentes al calor y la luz UV</li>
@@ -78,19 +71,17 @@
                 </ul>
                 <a class="btn btn-ghost btn-service" href="https://wa.me/34688406902?text=Hola%20Javi!%20Quiero%20un%20dise%C3%B1o%20a%20medida" target="_blank" rel="noopener">Pedir diseño</a>
             </article>
-            <article class="service-card reveal">
-                <i class="fa-solid fa-cube service-icon"></i>
+            <article class="service-card">
                 <h3>Escaneo 3D</h3>
                 <p>Escaneo tus piezas actuales (roturas, recambios descatalogados, detalles de tu vehículo o moto) y genero el modelo digital para reimprimirlas o mejorarlas.</p>
                 <ul class="service-list">
                     <li>Recambios descatalogados</li>
-                    <li>Copia exacta de piezas existentes</li>
+                    <li>Reproducción de piezas existentes</li>
                     <li>Mejora y optimización del diseño original</li>
                 </ul>
                 <a class="btn btn-ghost btn-service" href="https://wa.me/34688406902?text=Hola%20Javi!%20Me%20interesa%20el%20escaneo%203D" target="_blank" rel="noopener">Pedir escaneo</a>
             </article>
-            <article class="service-card reveal">
-                <i class="fa-solid fa-print service-icon"></i>
+            <article class="service-card">
                 <h3>Impresión bajo pedido</h3>
                 <p>¿Ya tienes el STL? Lo imprimo con el acabado que necesites: crudo, pintado, texturizado o tratado para uso exterior.</p>
                 <ul class="service-list">
@@ -98,42 +89,32 @@
                     <li>Acabado pintado a mano disponible</li>
                     <li>Cantidades personalizadas</li>
                 </ul>
-                <a class="btn btn-ghost btn-service" href="https://wa.me/34688406902?text=Hola%20Javi!%20Quiero%20imprimir%20una%20pieza" target="_blank" rel="noopener">Enviar archivo</a>
+                <a class="btn btn-ghost btn-service" href="https://wa.me/34688406902?text=Hola%20Javi!%20Quiero%20imprimir%20una%20pieza" target="_blank" rel="noopener">Pedir impresión</a>
             </article>
         </div>
     </section>
 
     <!-- PROCESO -->
     <section id="proceso" class="section">
-        <h2 class="section-title reveal">Cómo trabajo</h2>
+        <h2 class="section-title">Cómo trabajo</h2>
         <div class="process-grid">
-            <div class="process-step reveal"><span class="step-num">01</span><h3>Cuéntame tu idea</h3><p>Escríbeme por WhatsApp con fotos o una idea. Sin compromiso.</p></div>
-            <div class="process-step reveal"><span class="step-num">02</span><h3>Diseño / Escaneo</h3><p>Modelo en 3D o escaneo de tu pieza. Te envío el render antes de imprimir.</p></div>
-            <div class="process-step reveal"><span class="step-num">03</span><h3>Impresión</h3><p>Imprimo con el material adecuado y reviso cada detalle.</p></div>
-            <div class="process-step reveal"><span class="step-num">04</span><h3>Entrega</h3><p>Envío a toda España o recogida en mano en Canarias.</p></div>
+            <div class="process-step"><span class="step-num">01</span><h3>Cuéntame tu idea</h3><p>Escríbeme por WhatsApp con fotos o una idea. Sin compromiso.</p></div>
+            <div class="process-step"><span class="step-num">02</span><h3>Diseño y escaneo</h3><p>Diseño el modelo o escaneo tu pieza. Te envío el render antes de imprimir.</p></div>
+            <div class="process-step"><span class="step-num">03</span><h3>Impresión</h3><p>Imprimo con el material adecuado y reviso cada detalle.</p></div>
+            <div class="process-step"><span class="step-num">04</span><h3>Entrega</h3><p>Envío a toda España o recogida en mano en Canarias.</p></div>
         </div>
     </section>
 
     <!-- CONTACTO / FOOTER -->
+    </main>
     <footer id="contacto">
-        <h2 class="section-title reveal">¿Hablamos?</h2>
-        <p class="footer-sub reveal">Pídeme tu pieza directamente por WhatsApp. Respondo rápido.</p>
-        <a class="btn btn-solid btn-big reveal" href="https://wa.me/34688406902" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> +34 688 40 69 02</a>
-        <ul class="sci reveal">
-            <li><a href="https://www.instagram.com/javoo.her/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a></li>
-            <li><a href="mailto:hjavi127@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a></li>
-            <li><a href="https://www.linkedin.com/in/javiherglez" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a></li>
-        </ul>
-        <p class="copyright">© 2026 Javi · Impresión 3D Canarias</p>
+        <h2 class="section-title"><span class="signature">¿Hablamos?</span></h2>
+        <p class="footer-sub">Pídeme tu pieza directamente por WhatsApp. Respondo rápido.</p>
+        <a class="btn btn-solid btn-big" href="https://wa.me/34688406902" target="_blank" rel="noopener">+34 688 40 69 02</a>
+        <nav><a href="https://www.instagram.com/javoo.her/">Instagram</a><a href="mailto:hjavi127@gmail.com">Correo</a><a href="https://www.linkedin.com/in/javiherglez">LinkedIn</a></nav>
+        <a class="brand" href="#inicio"><img src="assets/javoo-studio.jpg" alt="JAVOO studio" width="1151" height="912"></a>
+        <p class="copyright">© 2026 JAVOO studio · Impresión 3D Canarias</p>
     </footer>
 
-    <!-- LIGHTBOX -->
-    <div class="lightbox" id="lightbox" aria-hidden="true">
-        <button class="lightbox-close" id="lightboxClose" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
-        <div class="lightbox-content" id="lightboxContent"></div>
-    </div>
-
-    <script src="products.js"></script>
-    <script src="script.js"></script>
 </body>
 </html>
